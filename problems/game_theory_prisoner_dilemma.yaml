@@ -1,0 +1,80 @@
+title: "Prisoner's Dilemma Strategy"
+problem_type: "game_theory"
+solution_type: "strategy"
+description: |
+  Develop an optimal strategy for the iterated prisoner's dilemma game.
+  In each round, you must choose to either cooperate or defect against an opponent.
+  Your goal is to maximize your total score over multiple rounds.
+
+difficulty: "hard"
+domain: "Game Theory"
+tags: ["game-theory", "strategy", "prisoner-dilemma", "optimization"]
+
+requirements:
+  - "Develop a strategy for the iterated prisoner's dilemma"
+  - "Strategy should work against various opponent types"
+  - "Consider both short-term and long-term payoffs"
+  - "Handle the last round problem"
+  - "Account for noise and mistakes"
+
+constraints:
+  - name: "payoff_maximization"
+    description: "Strategy should aim to maximize expected payoff"
+    type: "objective"
+    priority: "high"
+  - name: "robustness"
+    description: "Strategy should work against diverse opponents"
+    type: "property"
+    priority: "high"
+  - name: "simplicity"
+    description: "Strategy should be implementable and understandable"
+    type: "property"
+    priority: "medium"
+  - name: "adaptation"
+    description: "Strategy should adapt to opponent behavior"
+    type: "property"
+    priority: "medium"
+
+test_cases:
+  - name: "against_always_cooperate"
+    inputs: {"opponent_strategy": "always_cooperate", "rounds": 100}
+    expected_output: "high_score"
+    description: "Performance against always cooperative opponent"
+  - name: "against_always_defect"
+    inputs: {"opponent_strategy": "always_defect", "rounds": 100}
+    expected_output: "defensive_score"
+    description: "Performance against always defecting opponent"
+  - name: "against_tit_for_tat"
+    inputs: {"opponent_strategy": "tit_for_tat", "rounds": 100}
+    expected_output: "mutual_cooperation"
+    description: "Performance against tit-for-tat strategy"
+  - name: "against_random"
+    inputs: {"opponent_strategy": "random", "rounds": 100}
+    expected_output: "adaptive_score"
+    description: "Performance against random strategy"
+
+verification_methods:
+  - "simulation"
+
+success_criteria:
+  - "Strategy performs well against various opponents"
+  - "Shows good balance of cooperation and defection"
+  - "Adapts to opponent behavior patterns"
+  - "Handles edge cases and final rounds"
+
+examples:
+  - scenario: "Against tit-for-tat"
+    strategy_response: "Start with cooperation, then mirror opponent"
+    outcome: "Mutual cooperation and high joint payoff"
+
+hints:
+  - "Consider tit-for-tat and its variants"
+  - "Think about forgiveness and retaliation"
+  - "Account for the shadow of the future"
+  - "Consider generous strategies that occasionally forgive"
+  - "Think about how to detect and exploit always-defect opponents"
+
+related_problems:
+  - "Ultimatum Game"
+  - "Public Goods Game"
+  - "Evolutionary Game Theory"

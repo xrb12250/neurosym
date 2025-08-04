@@ -1,0 +1,86 @@
+title: "Boolean Satisfiability Checker"
+problem_type: "logical"
+solution_type: "python_function"
+description: |
+  Implement a basic Boolean satisfiability (SAT) checker. Given a Boolean formula in
+  conjunctive normal form (CNF), determine if there exists an assignment of truth values
+  to variables that makes the formula true.
+
+difficulty: "expert"
+domain: "Logic"
+tags: ["logic", "satisfiability", "boolean", "algorithms", "NP-complete"]
+
+requirements:
+  - "Implement function is_satisfiable(cnf_formula: List[List[int]]) -> bool"
+  - "Return True if formula is satisfiable, False otherwise"
+  - "CNF formula represented as list of clauses"
+  - "Each clause is list of literals (positive/negative integers)"
+  - "Use systematic search or heuristic approach"
+
+constraints:
+  - name: "correctness"
+    description: "Must correctly determine satisfiability"
+    type: "postcondition"
+    priority: "high"
+  - name: "cnf_format"
+    description: "Must handle CNF formula format correctly"
+    type: "precondition"
+    priority: "high"
+  - name: "completeness"
+    description: "Must find solution if one exists"
+    type: "property"
+    priority: "high"
+  - name: "soundness"
+    description: "Must not claim satisfiability when none exists"
+    type: "property"
+    priority: "high"
+
+test_cases:
+  - name: "simple_satisfiable"
+    inputs: {"cnf_formula": [[1, 2], [-1, 3], [2, -3]]}
+    expected_output: true
+    description: "Simple satisfiable formula: (x1 ∨ x2) ∧ (¬x1 ∨ x3) ∧ (x2 ∨ ¬x3)"
+  - name: "simple_unsatisfiable"
+    inputs: {"cnf_formula": [[1], [-1]]}
+    expected_output: false
+    description: "Contradiction: x1 ∧ ¬x1"
+  - name: "empty_formula"
+    inputs: {"cnf_formula": []}
+    expected_output: true
+    description: "Empty formula is satisfiable"
+  - name: "single_literal"
+    inputs: {"cnf_formula": [[5]]}
+    expected_output: true
+    description: "Single positive literal"
+  - name: "complex_satisfiable"
+    inputs: {"cnf_formula": [[1, 2, 3], [-1, -2], [-1, -3], [2, 3]]}
+    expected_output: true
+    description: "More complex satisfiable formula"
+
+verification_methods:
+  - "unit_tests"
+  - "property_testing"
+  - "formal_proof"
+
+success_criteria:
+  - "All test cases pass"
+  - "Correctly handles edge cases"
+  - "Sound and complete algorithm"
+
+examples:
+  - input: "is_satisfiable([[1, -2], [2], [-1, 2]])"
+    output: "True"
+    explanation: "Can be satisfied with x1=False, x2=True"
+
+hints:
+  - "Use DPLL algorithm or similar"
+  - "Implement unit propagation"
+  - "Consider pure literal elimination"
+  - "Handle empty clauses (contradiction)"
+  - "Empty formula is satisfiable (vacuously true)"
+
+time_limit: 10.0
+related_problems:
+  - "3-SAT Problem"
+  - "Maximum Satisfiability"
+  - "Boolean Circuit Satisfiability"

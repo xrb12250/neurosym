@@ -1,0 +1,86 @@
+title: "Greatest Common Divisor"
+problem_type: "mathematical"
+solution_type: "python_function"
+description: |
+  Implement a function that computes the greatest common divisor (GCD) of two positive integers
+  using Euclid's algorithm. The GCD is the largest positive integer that divides both numbers.
+
+difficulty: "medium"
+domain: "Number Theory"
+tags: ["mathematics", "algorithms", "recursion", "number-theory"]
+
+requirements:
+  - "Implement function gcd(a: int, b: int) -> int"
+  - "Use Euclid's algorithm"
+  - "Handle positive integer inputs"
+  - "Return the greatest common divisor"
+  - "Function should be efficient"
+
+constraints:
+  - name: "divisibility"
+    description: "Result must divide both input numbers"
+    type: "postcondition"
+    priority: "high"
+  - name: "maximality"
+    description: "Result must be the greatest such divisor"
+    type: "postcondition"
+    priority: "high"
+  - name: "positive_result"
+    description: "Result must be positive for positive inputs"
+    type: "postcondition"
+    priority: "high"
+  - name: "efficiency"
+    description: "Algorithm should run in O(log(min(a,b))) time"
+    type: "property"
+    priority: "medium"
+
+test_cases:
+  - name: "basic_test_1"
+    inputs: {"a": 12, "b": 8}
+    expected_output: 4
+    description: "GCD of 12 and 8 should be 4"
+  - name: "basic_test_2"
+    inputs: {"a": 15, "b": 25}
+    expected_output: 5
+    description: "GCD of 15 and 25 should be 5"
+  - name: "coprime_test"
+    inputs: {"a": 7, "b": 11}
+    expected_output: 1
+    description: "GCD of coprime numbers should be 1"
+  - name: "large_numbers"
+    inputs: {"a": 48, "b": 18}
+    expected_output: 6
+    description: "GCD of 48 and 18 should be 6"
+  - name: "equal_numbers"
+    inputs: {"a": 13, "b": 13}
+    expected_output: 13
+    description: "GCD of equal numbers should be the number itself"
+
+verification_methods:
+  - "unit_tests"
+  - "property_testing"
+  - "smt_solver"
+
+success_criteria:
+  - "All test cases pass"
+  - "Function satisfies mathematical properties of GCD"
+  - "Implementation is efficient"
+
+examples:
+  - input: "gcd(12, 8)"
+    output: "4"
+    explanation: "12 = 8*1 + 4, 8 = 4*2 + 0, so GCD is 4"
+  - input: "gcd(15, 25)"
+    output: "5"
+    explanation: "25 = 15*1 + 10, 15 = 10*1 + 5, 10 = 5*2 + 0, so GCD is 5"
+
+hints:
+  - "Euclid's algorithm: gcd(a,b) = gcd(b, a mod b)"
+  - "Base case: gcd(a, 0) = a"
+  - "Can be implemented recursively or iteratively"
+  - "Consider edge cases like equal numbers"
+
+related_problems:
+  - "Least Common Multiple"
+  - "Extended Euclidean Algorithm"
+  - "Bezout's Identity"

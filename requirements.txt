@@ -1,0 +1,13 @@
+z3-solver>=4.12.0
+openai>=1.0.0
+tiktoken>=0.5.0
+pyyaml
+jinja2
+litellm
+tenacity
+rich
+python-dotenv
+typer
+platformdirs
+textual
+prompt_toolkit

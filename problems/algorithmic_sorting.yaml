@@ -1,0 +1,88 @@
+title: "Efficient Sorting Algorithm"
+problem_type: "algorithmic"
+solution_type: "python_function"
+description: |
+  Implement an efficient sorting algorithm that can sort an array of integers in ascending order.
+  The algorithm should have good time complexity and handle various input sizes effectively.
+
+difficulty: "medium"
+domain: "Algorithms"
+tags: ["sorting", "algorithms", "complexity", "arrays"]
+
+requirements:
+  - "Implement function sort_array(arr: List[int]) -> List[int]"
+  - "Sort integers in ascending order"
+  - "Handle empty arrays and single elements"
+  - "Achieve O(n log n) average time complexity"
+  - "Use in-place sorting if possible"
+
+constraints:
+  - name: "correctness"
+    description: "Output array must be sorted in ascending order"
+    type: "postcondition"
+    priority: "high"
+  - name: "preservation"
+    description: "All elements from input must be preserved"
+    type: "postcondition"
+    priority: "high"
+  - name: "time_complexity"
+    description: "Average time complexity should be O(n log n)"
+    type: "property"
+    priority: "high"
+  - name: "space_efficiency"
+    description: "Should use O(log n) or O(1) additional space"
+    type: "property"
+    priority: "medium"
+
+test_cases:
+  - name: "basic_sort"
+    inputs: {"arr": [64, 34, 25, 12, 22, 11, 90]}
+    expected_output: [11, 12, 22, 25, 34, 64, 90]
+    description: "Sort a basic unsorted array"
+  - name: "empty_array"
+    inputs: {"arr": []}
+    expected_output: []
+    description: "Handle empty array"
+  - name: "single_element"
+    inputs: {"arr": [42]}
+    expected_output: [42]
+    description: "Handle single element array"
+  - name: "already_sorted"
+    inputs: {"arr": [1, 2, 3, 4, 5]}
+    expected_output: [1, 2, 3, 4, 5]
+    description: "Handle already sorted array"
+  - name: "reverse_sorted"
+    inputs: {"arr": [5, 4, 3, 2, 1]}
+    expected_output: [1, 2, 3, 4, 5]
+    description: "Handle reverse sorted array"
+  - name: "duplicates"
+    inputs: {"arr": [3, 1, 4, 1, 5, 9, 2, 6, 5]}
+    expected_output: [1, 1, 2, 3, 4, 5, 5, 6, 9]
+    description: "Handle array with duplicate elements"
+
+verification_methods:
+  - "unit_tests"
+  - "property_testing"
+  - "benchmark"
+
+success_criteria:
+  - "All test cases pass"
+  - "Meets time complexity requirements"
+  - "Handles edge cases correctly"
+
+examples:
+  - input: "sort_array([3, 1, 4, 1, 5])"
+    output: "[1, 1, 3, 4, 5]"
+    explanation: "Array sorted in ascending order with duplicates preserved"
+
+hints:
+  - "Consider merge sort, quicksort, or heapsort"
+  - "Handle edge cases: empty arrays, single elements"
+  - "Think about worst-case vs average-case complexity"
+  - "Test with arrays containing duplicates"
+
+time_limit: 2.0
+related_problems:
+  - "Binary Search"
+  - "Merge Two Sorted Arrays"
+  - "Kth Largest Element"
