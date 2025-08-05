@@ -11,3 +11,4 @@ typer
 platformdirs
 textual
 prompt_toolkit
+hypothesis>=6.0.0
